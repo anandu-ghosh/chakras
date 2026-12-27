@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#140810" />
+
+    <!-- SEO: replace https://www.example.com/ with your real address before going live -->
+    <title>The Seven Chakras: A Journey from Root to Crown</title>
+    <meta
+      name="description"
+      content="Explore the seven chakras, from Muladhara at the root to Sahasrara at the crown: where each sits, its element, seed sound and a simple practice. In English, Malayalam, Hindi, Tamil and Kannada."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.example.com/" />
+
+    <!-- Icons -->
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+
+    <!-- Open Graph (Facebook, WhatsApp, LinkedIn link previews) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Seven Chakras" />
+    <meta property="og:title" content="The Seven Chakras: A Journey from Root to Crown" />
+    <meta
+      property="og:description"
+      content="Scroll through the seven chakras as each one blooms into a lotus, with how it is said to power the body."
+    />
+    <meta property="og:url" content="https://www.example.com/" />
+    <meta property="og:image" content="https://www.example.com/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A yogi in an orange shawl seen from behind, with seven coloured lights along his spine"
+    />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="ml_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta property="og:locale:alternate" content="ta_IN" />
+    <meta property="og:locale:alternate" content="kn_IN" />
+
+    <!-- Twitter / X card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Seven Chakras: A Journey from Root to Crown" />
+    <meta
+      name="twitter:description"
+      content="Scroll through the seven chakras as each one blooms into a lotus, with how it is said to power the body."
+    />
+    <meta name="twitter:image" content="https://www.example.com/images/og-image.jpg" />
+
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "The Seven Chakras: A Journey from Root to Crown",
+        "description": "Explore the seven chakras, from Muladhara at the root to Sahasrara at the crown: where each sits, its element, seed sound and a simple practice.",
+        "url": "https://www.example.com/",
+        "image": "https://www.example.com/images/og-image.jpg",
+        "inLanguage": ["en", "ml", "hi", "ta", "kn"],
+        "about": {
+          "@type": "Thing",
+          "name": "Chakra",
+          "sameAs": "https://en.wikipedia.org/wiki/Chakra"
+        },
+        "hasPart": {
+          "@type": "ItemList",
+          "name": "The seven chakras",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Muladhara (Root chakra)", "url": "https://www.example.com/#root" },
+            { "@type": "ListItem", "position": 2, "name": "Svadhisthana (Sacral chakra)", "url": "https://www.example.com/#sacral" },
+            { "@type": "ListItem", "position": 3, "name": "Manipura (Solar plexus chakra)", "url": "https://www.example.com/#solar" },
+            { "@type": "ListItem", "position": 4, "name": "Anahata (Heart chakra)", "url": "https://www.example.com/#heart" },
+            { "@type": "ListItem", "position": 5, "name": "Vishuddha (Throat chakra)", "url": "https://www.example.com/#throat" },
+            { "@type": "ListItem", "position": 6, "name": "Ajna (Third eye chakra)", "url": "https://www.example.com/#third-eye" },
+            { "@type": "ListItem", "position": 7, "name": "Sahasrara (Crown chakra)", "url": "https://www.example.com/#crown" }
+          ]
+        }
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gotu&family=Mukta:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- Background picture, then the WebGL sky and the 2D lotus layer -->
+    <div id="back" aria-hidden="true"></div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <!-- Language switcher -->
+    <div id="lang" role="group" aria-label="Language">
+      <button data-l="en" lang="en">English</button>
+      <button data-l="ml" lang="ml">മലയാളം</button>
+      <button data-l="hi" lang="hi">हिन्दी</button>
+      <button data-l="ta" lang="ta">தமிழ்</button>
+      <button data-l="kn" lang="kn">ಕನ್ನಡ</button>
+    </div>
+
+    <main>
+      <!-- Intro -->
+      <section id="top">
+        <div>
+          <h1>The seven chakras</h1>
+          <p>
+            In yogic tradition, life energy called prana rises through seven centres along the
+            spine. Scroll to follow it from the base of the body to the crown.
+          </p>
+          <a class="btn" href="#root">Begin at the root</a>
+        </div>
+      </section>
+
+      <!-- The seven chakra sections are built here by js/main.js from data/chakras.json -->
+      <div id="seven" style="display: contents"></div>
+
+      <!-- Closing practice -->
+      <section id="whole">
+        <div class="copy">
+          <h2>All seven, one current</h2>
+          <p class="t">
+            The centres are not seven separate switches. Tradition pictures one channel, the
+            sushumna, running up the spine. When every centre is open, energy moves through it
+            without a break.
+          </p>
+          <ol>
+            <li>Sit tall and let the shoulders drop.</li>
+            <li>
+              Breathe in slowly and move your attention from the base of the spine to the crown.
+            </li>
+            <li>Breathe out slowly and let it travel back down. Repeat for seven breaths.</li>
+          </ol>
+          <a class="btn" href="#top">Return to the start</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Chakras come from Indian yogic and tantric traditions. They describe an inner, subtle body
+        rather than organs a doctor can measure, and the colours used here are a modern convention.
+        The body notes name what sits near each point. This page is for learning and reflection,
+        not medical advice.
+      </p>
+    </footer>
+
+    <!-- Labels on the body and the side rail, filled in by js/main.js -->
+    <nav id="labels" aria-label="Chakras on the body"></nav>
+    <nav id="rail" aria-label="Jump to a chakra"></nav>
+
+    <script src="js/shaders.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
