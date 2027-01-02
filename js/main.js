@@ -25,6 +25,7 @@
     y: c.height,
     p: c.petals,
     rgb: [1, 3, 5].map((i) => parseInt(c.colour.slice(i, i + 2), 16)),
+    breath: c.breath /* { rounds, phases: [[kind, seconds, cue?], ...] } */,
   }));
 
   /* ---------- build the page ---------- */
@@ -95,7 +96,13 @@
         <p class="en">${c.type}</p>
         <p class="t">${c.text}</p>
         <p class="t">${c.body}</p>
-        <dl>${facts}</dl>`;
+        <dl>${facts}</dl>
+        <div class="practice">
+          <p class="pl">${t.checkIn.practiceLabel}</p>
+          <p class="pn">${c.breathing.name}</p>
+          <p class="ph">${c.breathing.how}</p>
+          <button type="button" data-i="${i}">${t.checkIn.startBreathing}</button>
+        </div>`;
 
       const short = l === "en" ? c.type.replace(" chakra", "") : c.name;
       labels[i].textContent = short;
@@ -375,7 +382,7 @@
       const i = +b.dataset.i;
       closeMood();
       go(C[i].id);
-      startBreath(i);
+      startBreath(i, "mood", 3);
     } else if (a) {
       e.preventDefault();
       closeMood();
@@ -389,58 +396,74 @@
     else if (breath.k >= 0) stopBreath();
   });
 
-  /* ---------- guided breaths: in for 4, out for 6, three times ---------- */
+  /* ---------- guided breaths: each chakra has its own pattern, with short pauses in between ---------- */
 
-  const IN = 4000,
-    OUT = 6000,
-    SETTLE = 1600;
+  const SETTLE = 1600;
+
+  /* the usual words for each kind of phase; a phase can name its own (e.g. "inLeft", "hum") */
+  const CUE = { in: "breatheIn", out: "breatheOut", hold: "hold", rest: "pause" };
 
   function renderBreath() {
     if (breath.k < 0) return;
     const t = LANG[lang],
       words = t.checkIn,
-      ph = breath.phase;
-    panel.querySelector(".kind").textContent = t.chakras[breath.k].kindLine;
+      c = t.chakras[breath.k],
+      ph = breath.phase,
+      running = ph !== "" && ph !== "done";
+
+    panel.querySelector(".kind").textContent =
+      breath.from === "mood" ? c.kindLine : c.breathing.name;
     panel.querySelector(".cue").textContent =
-      ph === "in"
-        ? words.breatheIn
-        : ph === "out"
-          ? words.breatheOut
-          : ph === "done"
-            ? words.done
-            : "";
-    panel.querySelector(".count").textContent =
-      ph === "in" || ph === "out" ? words.breathCount.replace("{n}", breath.n) : "";
+      ph === "done" ? words.done : running ? words[breath.cue || CUE[ph]] : "";
+    panel.querySelector(".count").textContent = running
+      ? words.breathCount.replace("{n}", breath.n).replace("{total}", breath.total)
+      : "";
+
+    const toggle = panel.querySelector(".sound");
+    toggle.textContent = sound ? words.soundOn : words.soundOff;
+    toggle.classList.toggle("off", !sound);
     panel.querySelector(".stop").textContent = words.stop;
-    panel.querySelector(".ring").style.transitionDuration = (ph === "out" ? OUT : IN) + "ms";
-    panel.classList.toggle("inhale", ph === "in");
+    panel.classList.toggle("inhale", breath.full);
   }
 
-  function phase(name, n) {
-    breath.phase = name;
-    breath.n = n;
-    breath.target = name === "in" ? 1 : 0;
-    breath.tau = name === "in" ? IN / 3000 : OUT / 3000;
+  function phase(kind, secs, cue, n, total) {
+    Object.assign(breath, { phase: kind, cue, n, total });
+    if (kind === "in" || kind === "out") {
+      breath.full = kind === "in";
+      breath.target = breath.full ? 1 : 0;
+      breath.tau = secs / 3;
+      panel.querySelector(".ring").style.transitionDuration = secs + "s";
+      if (cue === "hum") hum(secs);
+      else whoosh(kind, secs);
+    }
     renderBreath();
   }
 
-  function startBreath(k) {
+  /* from: "mood" (show the kind line) or "practice" (show the practice's name) */
+  function startBreath(k, from, rounds) {
     stopBreath(true);
-    breath.k = k;
+    const pattern = C[k].breath;
+    rounds = rounds || pattern.rounds;
+    Object.assign(breath, { k, from, full: false });
     panel.style.setProperty("--k", C[k].k);
+    /* on wide screens, sit under the lotus, away from the text (which alternates sides) */
+    panel.classList.toggle("left", k % 2 === 1);
+    panel.classList.toggle("right", k % 2 === 0);
     panel.classList.remove("leaving");
     panel.hidden = false;
-    phase("", 0);
+    wakeAudio(); /* must happen inside the tap, or the browser keeps the sound off */
+    phase("", 0, null, 0, rounds);
 
-    /* settle first, then in, out, three times, then a closing word */
+    /* settle first, then the pattern round after round, then a closing word */
     const steps = [];
     let at = SETTLE;
-    for (let n = 1; n <= 3; n++) {
-      steps.push([at, () => phase("in", n)]);
-      steps.push([(at += IN), () => phase("out", n)]);
-      at += OUT;
+    for (let n = 1; n <= rounds; n++) {
+      for (const [kind, secs, cue] of pattern.phases) {
+        steps.push([at, () => phase(kind, secs, cue, n, rounds)]);
+        at += secs * 1000;
+      }
     }
-    steps.push([at, () => phase("done", 0)]);
+    steps.push([at, () => phase("done", 0, null, 0, rounds)]);
     steps.push([at + 6000, () => stopBreath()]);
     breath.timers = steps.map(([ms, fn]) => setTimeout(fn, ms));
   }
@@ -449,6 +472,8 @@
     breath.timers.forEach(clearTimeout);
     breath.timers = [];
     breath.target = 0;
+    breath.full = false;
+    silence();
     if (breath.k < 0) return;
     breath.k = -1;
     if (now || still.matches) {
@@ -460,6 +485,146 @@
   }
 
   panel.querySelector(".stop").addEventListener("click", () => stopBreath());
+
+  /* each chakra section's "Begin breathing" button */
+  $("main").addEventListener("click", (e) => {
+    const b = e.target.closest(".practice button");
+    if (b) startBreath(+b.dataset.i, "practice");
+  });
+
+  /* ---------- breathing sounds, made in the browser: airy noise for breath, a soft tone for humming ---------- */
+
+  let sound = true;
+  try {
+    sound = localStorage.getItem("chakra-sound") !== "off";
+  } catch {}
+
+  let audio = null,
+    master = null,
+    noise = null;
+  const voices = new Set();
+
+  function wakeAudio() {
+    if (!audio) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audio = new AC();
+      master = audio.createGain();
+      master.gain.value = sound ? 1 : 0;
+      master.connect(audio.destination);
+
+      /* two seconds of soft brown noise, looped: it sounds like moving air */
+      noise = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate);
+      const d = noise.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < d.length; i++) {
+        last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+        d[i] = last * 3.5;
+      }
+    }
+    if (audio.state === "suspended") audio.resume();
+    return audio;
+  }
+
+  function play(node, gain, end) {
+    const v = { node, gain };
+    voices.add(v);
+    node.onended = () => voices.delete(v);
+    node.start();
+    node.stop(end + 0.05);
+  }
+
+  /* fade out whatever is sounding */
+  function silence() {
+    if (!audio) return;
+    const t = audio.currentTime;
+    voices.forEach(({ node, gain }) => {
+      const g = gain.gain;
+      if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t);
+      else g.cancelScheduledValues(t);
+      g.setTargetAtTime(0, t, 0.08);
+      node.stop(t + 0.4);
+    });
+  }
+
+  /* breathing in rises in pitch and swells; breathing out falls and fades */
+  function whoosh(kind, secs) {
+    if (!audio) return;
+    const t = audio.currentTime,
+      end = t + secs;
+    const src = audio.createBufferSource();
+    src.buffer = noise;
+    src.loop = true;
+    const band = audio.createBiquadFilter();
+    band.type = "bandpass";
+    band.Q.value = 0.7;
+    const g = audio.createGain();
+    g.gain.setValueAtTime(0, t);
+
+    if (kind === "in") {
+      /* starts soft, grows as the lungs fill, eases off at the top */
+      band.frequency.setValueAtTime(380, t);
+      band.frequency.exponentialRampToValueAtTime(1300, end);
+      g.gain.linearRampToValueAtTime(0.6, t + 0.6);
+      g.gain.linearRampToValueAtTime(0.9, t + secs * 0.8);
+    } else {
+      /* strongest at the start, fading as the air runs out */
+      band.frequency.setValueAtTime(1100, t);
+      band.frequency.exponentialRampToValueAtTime(260, end);
+      g.gain.linearRampToValueAtTime(0.8, t + 0.4);
+    }
+    g.gain.linearRampToValueAtTime(0, end);
+
+    src.connect(band).connect(g).connect(master);
+    play(src, g, end);
+  }
+
+  /* the humming bee breath: a low, gently wavering hum */
+  function hum(secs) {
+    if (!audio) return;
+    const t = audio.currentTime,
+      end = t + secs;
+    const g = audio.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.1, t + 0.6);
+    g.gain.setValueAtTime(0.1, end - 1.2);
+    g.gain.exponentialRampToValueAtTime(0.0001, end);
+    const soft = audio.createBiquadFilter();
+    soft.type = "lowpass";
+    soft.frequency.value = 900;
+    soft.connect(g).connect(master);
+
+    const tones = [
+      [136, "sine", 1],
+      [272, "triangle", 0.35],
+      [408, "sine", 0.12],
+    ].map(([f, type, v]) => {
+      const o = audio.createOscillator();
+      o.type = type;
+      o.frequency.value = f;
+      const level = audio.createGain();
+      level.gain.value = v;
+      o.connect(level).connect(soft);
+      return o;
+    });
+
+    const wobble = audio.createOscillator(),
+      depth = audio.createGain();
+    wobble.frequency.value = 5;
+    depth.gain.value = 1.5;
+    wobble.connect(depth);
+    tones.forEach((o) => depth.connect(o.frequency));
+    [...tones, wobble].forEach((o) => play(o, g, end));
+  }
+
+  panel.querySelector(".sound").addEventListener("click", () => {
+    sound = !sound;
+    try {
+      localStorage.setItem("chakra-sound", sound ? "on" : "off");
+    } catch {}
+    if (wakeAudio()) master.gain.setTargetAtTime(sound ? 1 : 0, audio.currentTime, 0.1);
+    renderBreath();
+  });
 
   /* the sections were built after the page loaded, so follow a link like #heart now;
      without a link, open on the mood check-in */
