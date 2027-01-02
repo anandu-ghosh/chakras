@@ -104,6 +104,30 @@
       <button data-l="kn" lang="kn">ಕನ್ನಡ</button>
     </div>
 
+    <!-- Opening screen: mood check-in. Shown by js/main.js; the mood buttons come from data/chakras.json -->
+    <div id="mood" role="dialog" aria-labelledby="mood-title" tabindex="-1" hidden>
+      <div class="mood-card">
+        <h2 id="mood-title">How do you feel today?</h2>
+        <div class="moods"></div>
+        <p class="mood-links">
+          <a href="#top" data-t="newHere">New to chakras?</a>
+          <a href="#root" data-t="seeAll">See all seven</a>
+          <a href="#whole" data-t="breathing">Breathing exercise</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Guided breaths after a mood is picked -->
+    <div id="breath" role="status" hidden>
+      <span class="ring" aria-hidden="true"></span>
+      <div>
+        <p class="kind"></p>
+        <p class="cue"></p>
+        <p class="count"></p>
+      </div>
+      <button class="stop" type="button">Stop</button>
+    </div>
+
     <main>
       <!-- Intro -->
       <section id="top">

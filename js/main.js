@@ -42,9 +42,18 @@
     (c) => `<a href="#${c.id}" style="--k:${c.k}"><span></span></a>`,
   ).join("");
 
+  /* one mood button per chakra, root to crown */
+  $("#mood .moods").innerHTML = C.map(
+    (c, i) => `<button type="button" data-i="${i}" style="--k:${c.k}"></button>`,
+  ).join("");
+
   const labels = $$("#labels a");
   const rails = $$("#rail a");
   const secs = [$("#top"), ...$$(".ch"), $("#whole")];
+
+  /* guided breaths: which chakra (k), the current phase, and how full the breath is (level) */
+  const breath = { k: -1, phase: "", n: 0, level: 0, target: 0, tau: 1, timers: [] };
+  const panel = $("#breath");
 
   /* ---------- languages ---------- */
 
@@ -99,6 +108,12 @@
     $("#whole ol").innerHTML = t.whole.steps.map((s) => `<li>${s}</li>`).join("");
     $("#whole .btn").textContent = t.whole.back;
     $("footer p").textContent = t.footer;
+
+    /* mood check-in */
+    $("#mood h2").textContent = t.checkIn.title;
+    $$("#mood .moods button").forEach((b, i) => (b.textContent = t.chakras[i].mood));
+    $$("#mood .mood-links a").forEach((a) => (a.textContent = t.checkIn[a.dataset.t]));
+    renderBreath();
 
     $$("#lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === l));
   }
@@ -318,8 +333,138 @@
   size();
   document.fonts?.ready.then(size);
 
-  /* the sections were built after the page loaded, so follow a link like #heart now */
+  /* ---------- opening screen: mood check-in ---------- */
+
+  const mood = $("#mood");
+  const behind = [$("main"), $("footer"), $("#labels"), $("#rail")];
+
+  function openMood() {
+    mood.hidden = false;
+    behind.forEach((e) => (e.inert = true));
+    root.style.overflow = "hidden";
+    mood.focus();
+  }
+
+  function closeMood() {
+    if (mood.hidden) return;
+    behind.forEach((e) => (e.inert = false));
+    root.style.overflow = "";
+    mood.classList.add("leaving");
+    setTimeout(
+      () => {
+        mood.hidden = true;
+        mood.classList.remove("leaving");
+      },
+      still.matches ? 0 : 600,
+    );
+  }
+
+  /* scroll to a section and move keyboard focus to its heading */
+  function go(id) {
+    const section = document.getElementById(id);
+    section.scrollIntoView();
+    const heading = section.querySelector("h1, h2");
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+
+  mood.addEventListener("click", (e) => {
+    const b = e.target.closest(".moods button");
+    const a = e.target.closest(".mood-links a");
+    if (b) {
+      const i = +b.dataset.i;
+      closeMood();
+      go(C[i].id);
+      startBreath(i);
+    } else if (a) {
+      e.preventDefault();
+      closeMood();
+      go(a.getAttribute("href").slice(1));
+    }
+  });
+
+  addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (!mood.hidden) closeMood();
+    else if (breath.k >= 0) stopBreath();
+  });
+
+  /* ---------- guided breaths: in for 4, out for 6, three times ---------- */
+
+  const IN = 4000,
+    OUT = 6000,
+    SETTLE = 1600;
+
+  function renderBreath() {
+    if (breath.k < 0) return;
+    const t = LANG[lang],
+      words = t.checkIn,
+      ph = breath.phase;
+    panel.querySelector(".kind").textContent = t.chakras[breath.k].kindLine;
+    panel.querySelector(".cue").textContent =
+      ph === "in"
+        ? words.breatheIn
+        : ph === "out"
+          ? words.breatheOut
+          : ph === "done"
+            ? words.done
+            : "";
+    panel.querySelector(".count").textContent =
+      ph === "in" || ph === "out" ? words.breathCount.replace("{n}", breath.n) : "";
+    panel.querySelector(".stop").textContent = words.stop;
+    panel.querySelector(".ring").style.transitionDuration = (ph === "out" ? OUT : IN) + "ms";
+    panel.classList.toggle("inhale", ph === "in");
+  }
+
+  function phase(name, n) {
+    breath.phase = name;
+    breath.n = n;
+    breath.target = name === "in" ? 1 : 0;
+    breath.tau = name === "in" ? IN / 3000 : OUT / 3000;
+    renderBreath();
+  }
+
+  function startBreath(k) {
+    stopBreath(true);
+    breath.k = k;
+    panel.style.setProperty("--k", C[k].k);
+    panel.classList.remove("leaving");
+    panel.hidden = false;
+    phase("", 0);
+
+    /* settle first, then in, out, three times, then a closing word */
+    const steps = [];
+    let at = SETTLE;
+    for (let n = 1; n <= 3; n++) {
+      steps.push([at, () => phase("in", n)]);
+      steps.push([(at += IN), () => phase("out", n)]);
+      at += OUT;
+    }
+    steps.push([at, () => phase("done", 0)]);
+    steps.push([at + 6000, () => stopBreath()]);
+    breath.timers = steps.map(([ms, fn]) => setTimeout(fn, ms));
+  }
+
+  function stopBreath(now) {
+    breath.timers.forEach(clearTimeout);
+    breath.timers = [];
+    breath.target = 0;
+    if (breath.k < 0) return;
+    breath.k = -1;
+    if (now || still.matches) {
+      panel.hidden = true;
+      return;
+    }
+    panel.classList.add("leaving");
+    breath.timers.push(setTimeout(() => (panel.hidden = true), 600));
+  }
+
+  panel.querySelector(".stop").addEventListener("click", () => stopBreath());
+
+  /* the sections were built after the page loaded, so follow a link like #heart now;
+     without a link, open on the mood check-in */
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  else openMood();
 
   const mix = (a, b, f) => a + (b - a) * f;
 
@@ -749,6 +894,10 @@
     }
 
     const R = small ? Math.min(W * 0.33, H * 0.2) : Math.min(W * 0.19, H * 0.34);
+
+    /* during guided breaths the chosen lotus swells on the in-breath and settles on the out-breath */
+    breath.level += (breath.target - breath.level) * (1 - Math.exp(-dt / breath.tau));
+    const swell = calm ? 0 : breath.level * 0.14;
     const off = (small ? 2.5 : 3.15) * S;
 
     C.forEach((c, j) => {
@@ -784,8 +933,9 @@
       /* the lotus blooms while its section is in view */
       const a = ss(0.52, 0.06, Math.abs(p - 1 - j));
       if (a > 0.01) {
-        dust(j, X, Y, R, a, T);
-        lotus(j, X, Y, R, a, T, spin);
+        const r = j === breath.k ? R * (1 + swell) : R;
+        dust(j, X, Y, r, a, T);
+        lotus(j, X, Y, r, a, T, spin);
       }
     });
 

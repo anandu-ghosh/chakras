@@ -59,6 +59,17 @@
       "title": "The seven chakras",
       "intro": "In yogic tradition, life energy called prana rises through seven centres along the spine. Scroll to follow it from the base of the body to the crown.",
       "begin": "Begin at the root",
+      "checkIn": {
+        "title": "How do you feel today?",
+        "newHere": "New to chakras?",
+        "seeAll": "See all seven",
+        "breathing": "Breathing exercise",
+        "breatheIn": "Breathe in",
+        "breatheOut": "Breathe out",
+        "breathCount": "Breath {n} of 3",
+        "done": "Three breaths. Stay as long as you like.",
+        "stop": "Stop"
+      },
       "fieldLabels": {
         "where": "Where",
         "element": "Element",
@@ -78,7 +89,9 @@
           "closeBy": "Tailbone, pelvic floor, legs",
           "seedSound": "Lam",
           "practice": "Stand barefoot and press evenly through both feet",
-          "seedLetter": "लं"
+          "seedLetter": "लं",
+          "mood": "Stressed",
+          "kindLine": "You are safe right here. Let the ground hold you for a moment."
         },
         {
           "id": "sacral",
@@ -91,7 +104,9 @@
           "closeBy": "Hips, bladder, reproductive organs",
           "seedSound": "Vam",
           "practice": "Circle the hips slowly, then change direction",
-          "seedLetter": "वं"
+          "seedLetter": "वं",
+          "mood": "Stuck",
+          "kindLine": "Nothing has to move all at once. Let one small thing flow."
         },
         {
           "id": "solar",
@@ -104,7 +119,9 @@
           "closeBy": "Stomach, liver, pancreas",
           "seedSound": "Ram",
           "practice": "Hold a plank for five steady breaths",
-          "seedLetter": "रं"
+          "seedLetter": "रं",
+          "mood": "Low confidence",
+          "kindLine": "You have done hard things before. That strength is still yours."
         },
         {
           "id": "heart",
@@ -117,7 +134,9 @@
           "closeBy": "Heart, lungs, thymus",
           "seedSound": "Yam",
           "practice": "Breathe in for four counts and out for six",
-          "seedLetter": "यं"
+          "seedLetter": "यं",
+          "mood": "Lonely",
+          "kindLine": "You matter. Offer yourself the kindness you would give a friend."
         },
         {
           "id": "throat",
@@ -130,7 +149,9 @@
           "closeBy": "Vocal folds, thyroid, neck",
           "seedSound": "Ham",
           "practice": "Hum on a long breath out and feel the vibration",
-          "seedLetter": "हं"
+          "seedLetter": "हं",
+          "mood": "I want to speak up",
+          "kindLine": "Your voice deserves room. Let the breath come first; the words will follow."
         },
         {
           "id": "third-eye",
@@ -143,7 +164,9 @@
           "closeBy": "Eyes, brain, pineal gland",
           "seedSound": "Om",
           "practice": "Close your eyes and rest attention between the brows",
-          "seedLetter": "ॐ"
+          "seedLetter": "ॐ",
+          "mood": "Can't focus",
+          "kindLine": "One thing at a time is enough. Let your attention rest on the breath."
         },
         {
           "id": "crown",
@@ -156,7 +179,9 @@
           "closeBy": "Crown of the skull, brain",
           "seedSound": "Silence",
           "practice": "Sit quietly for two minutes with nothing to fix",
-          "seedLetter": ""
+          "seedLetter": "",
+          "mood": "Can't sleep",
+          "kindLine": "There is nothing left to solve tonight. Let each breath out be a little slower."
         }
       ],
       "whole": {
@@ -175,6 +200,17 @@
       "title": "ഏഴ് ചക്രങ്ങൾ",
       "intro": "യോഗ പാരമ്പര്യമനുസരിച്ച്, പ്രാണൻ എന്ന ജീവശക്തി നട്ടെല്ലിലൂടെയുള്ള ഏഴ് കേന്ദ്രങ്ങളിലൂടെ മുകളിലേക്ക് ഉയരുന്നു. താഴേക്ക് സ്ക്രോൾ ചെയ്ത് മൂലാധാരം മുതൽ സഹസ്രാരം വരെ അതിനെ പിന്തുടരുക.",
       "begin": "മൂലാധാരത്തിൽ തുടങ്ങാം",
+      "checkIn": {
+        "title": "ഇന്ന് നിങ്ങൾക്ക് എങ്ങനെ തോന്നുന്നു?",
+        "newHere": "ചക്രങ്ങളെക്കുറിച്ച് പുതിയതാണോ?",
+        "seeAll": "ഏഴും കാണാം",
+        "breathing": "ശ്വസന പരിശീലനം",
+        "breatheIn": "ശ്വാസമെടുക്കൂ",
+        "breatheOut": "ശ്വാസം വിടൂ",
+        "breathCount": "ശ്വാസം {n} / 3",
+        "done": "മൂന്ന് ശ്വാസം കഴിഞ്ഞു. ഇഷ്ടമുള്ളത്രയും ഇവിടെ തുടരാം.",
+        "stop": "നിർത്തുക"
+      },
       "fieldLabels": {
         "where": "സ്ഥാനം",
         "element": "തത്വം",
@@ -194,7 +230,9 @@
           "closeBy": "വാലെല്ല്, ഇടുപ്പിന്റെ അടിത്തട്ട്, കാലുകൾ",
           "seedSound": "ലം",
           "practice": "ചെരിപ്പില്ലാതെ നിന്ന് രണ്ട് പാദങ്ങളും ഒരുപോലെ നിലത്തമർത്തുക",
-          "seedLetter": "ലം"
+          "seedLetter": "ലം",
+          "mood": "സമ്മർദ്ദം തോന്നുന്നു",
+          "kindLine": "നിങ്ങൾ ഇവിടെ സുരക്ഷിതരാണ്. ഒരു നിമിഷം ഭൂമി നിങ്ങളെ താങ്ങട്ടെ."
         },
         {
           "id": "sacral",
@@ -207,7 +245,9 @@
           "closeBy": "ഇടുപ്പ്, മൂത്രസഞ്ചി, പ്രത്യുൽപാദന അവയവങ്ങൾ",
           "seedSound": "വം",
           "practice": "ഇടുപ്പ് പതുക്കെ വട്ടത്തിൽ ചലിപ്പിക്കുക, പിന്നെ ദിശ മാറ്റുക",
-          "seedLetter": "വം"
+          "seedLetter": "വം",
+          "mood": "എല്ലാം കുടുങ്ങിയപോലെ",
+          "kindLine": "എല്ലാം ഒറ്റയടിക്ക് മാറേണ്ടതില്ല. ഒരു ചെറിയ കാര്യം ഒഴുകട്ടെ."
         },
         {
           "id": "solar",
@@ -220,7 +260,9 @@
           "closeBy": "ആമാശയം, കരൾ, പാൻക്രിയാസ്",
           "seedSound": "രം",
           "practice": "അഞ്ച് ശ്വാസം വരെ പ്ലാങ്ക് നിലയിൽ തുടരുക",
-          "seedLetter": "രം"
+          "seedLetter": "രം",
+          "mood": "ആത്മവിശ്വാസം കുറവ്",
+          "kindLine": "മുമ്പും നിങ്ങൾ പ്രയാസമുള്ള കാര്യങ്ങൾ ചെയ്തിട്ടുണ്ട്. ആ കരുത്ത് ഇപ്പോഴും നിങ്ങളുടേതാണ്."
         },
         {
           "id": "heart",
@@ -233,7 +275,9 @@
           "closeBy": "ഹൃദയം, ശ്വാസകോശം, തൈമസ്",
           "seedSound": "യം",
           "practice": "നാല് എണ്ണുന്നതുവരെ ശ്വാസമെടുക്കുക, ആറ് എണ്ണുന്നതുവരെ വിടുക",
-          "seedLetter": "യം"
+          "seedLetter": "യം",
+          "mood": "ഒറ്റപ്പെട്ടപോലെ",
+          "kindLine": "നിങ്ങൾ പ്രധാനപ്പെട്ടവരാണ്. ഒരു സുഹൃത്തിനോട് കാണിക്കുന്ന കരുണ നിങ്ങളോടുതന്നെ കാണിക്കൂ."
         },
         {
           "id": "throat",
@@ -246,7 +290,9 @@
           "closeBy": "സ്വനതന്തുക്കൾ, തൈറോയ്ഡ്, കഴുത്ത്",
           "seedSound": "ഹം",
           "practice": "നീണ്ട നിശ്വാസത്തിൽ മൂളി ആ കമ്പനം അനുഭവിക്കുക",
-          "seedLetter": "ഹം"
+          "seedLetter": "ഹം",
+          "mood": "എനിക്ക് തുറന്നു പറയണം",
+          "kindLine": "നിങ്ങളുടെ ശബ്ദത്തിന് ഇടമുണ്ട്. ആദ്യം ശ്വാസം വരട്ടെ; വാക്കുകൾ പിന്നാലെ വരും."
         },
         {
           "id": "third-eye",
@@ -259,7 +305,9 @@
           "closeBy": "കണ്ണുകൾ, തലച്ചോറ്, പീനിയൽ ഗ്രന്ഥി",
           "seedSound": "ഓം",
           "practice": "കണ്ണടച്ച് പുരികങ്ങൾക്കിടയിൽ ശ്രദ്ധ വയ്ക്കുക",
-          "seedLetter": "ഓം"
+          "seedLetter": "ഓം",
+          "mood": "ശ്രദ്ധിക്കാൻ കഴിയുന്നില്ല",
+          "kindLine": "ഒരു സമയം ഒരു കാര്യം മതി. ശ്രദ്ധ ശ്വാസത്തിൽ വിശ്രമിക്കട്ടെ."
         },
         {
           "id": "crown",
@@ -272,7 +320,9 @@
           "closeBy": "തലയോട്ടിയുടെ മുകൾഭാഗം, തലച്ചോറ്",
           "seedSound": "മൗനം",
           "practice": "ഒന്നും മാറ്റാൻ ശ്രമിക്കാതെ രണ്ട് മിനിറ്റ് നിശ്ശബ്ദമായി ഇരിക്കുക",
-          "seedLetter": ""
+          "seedLetter": "",
+          "mood": "ഉറക്കം വരുന്നില്ല",
+          "kindLine": "ഇന്ന് രാത്രി ഇനി ഒന്നും പരിഹരിക്കാനില്ല. ഓരോ നിശ്വാസവും അല്പം കൂടി സാവധാനമാകട്ടെ."
         }
       ],
       "whole": {
@@ -291,6 +341,17 @@
       "title": "सात चक्र",
       "intro": "योग परंपरा के अनुसार प्राण नाम की जीवन ऊर्जा रीढ़ के साथ बने सात केंद्रों से होकर ऊपर उठती है। स्क्रॉल करें और मूलाधार से सहस्रार तक इसके साथ चलें।",
       "begin": "मूलाधार से शुरू करें",
+      "checkIn": {
+        "title": "आज आप कैसा महसूस कर रहे हैं?",
+        "newHere": "चक्रों के बारे में नए हैं?",
+        "seeAll": "सातों देखें",
+        "breathing": "साँस का अभ्यास",
+        "breatheIn": "साँस लें",
+        "breatheOut": "साँस छोड़ें",
+        "breathCount": "साँस {n} / 3",
+        "done": "तीन साँसें पूरी हुईं। जब तक चाहें, यहीं रुकें।",
+        "stop": "रोकें"
+      },
       "fieldLabels": {
         "where": "स्थान",
         "element": "तत्व",
@@ -310,7 +371,9 @@
           "closeBy": "पुच्छास्थि, श्रोणि तल, पैर",
           "seedSound": "लं",
           "practice": "नंगे पैर खड़े होकर दोनों पंजों को ज़मीन पर बराबर दबाएँ",
-          "seedLetter": "लं"
+          "seedLetter": "लं",
+          "mood": "तनाव है",
+          "kindLine": "आप यहाँ सुरक्षित हैं। एक पल के लिए धरती को आपको थामने दें।"
         },
         {
           "id": "sacral",
@@ -323,7 +386,9 @@
           "closeBy": "कूल्हे, मूत्राशय, प्रजनन अंग",
           "seedSound": "वं",
           "practice": "कूल्हों को धीरे-धीरे गोल घुमाएँ, फिर दिशा बदलें",
-          "seedLetter": "वं"
+          "seedLetter": "वं",
+          "mood": "सब अटका-सा लगता है",
+          "kindLine": "सब कुछ एक साथ बदलना ज़रूरी नहीं। बस एक छोटी-सी चीज़ को बहने दें।"
         },
         {
           "id": "solar",
@@ -336,7 +401,9 @@
           "closeBy": "पेट, यकृत, अग्न्याशय",
           "seedSound": "रं",
           "practice": "पाँच स्थिर साँसों तक प्लैंक में रहें",
-          "seedLetter": "रं"
+          "seedLetter": "रं",
+          "mood": "आत्मविश्वास कम है",
+          "kindLine": "आप पहले भी मुश्किल काम कर चुके हैं। वह ताकत अब भी आपकी है।"
         },
         {
           "id": "heart",
@@ -349,7 +416,9 @@
           "closeBy": "हृदय, फेफड़े, थाइमस",
           "seedSound": "यं",
           "practice": "चार की गिनती तक साँस लें और छह की गिनती तक छोड़ें",
-          "seedLetter": "यं"
+          "seedLetter": "यं",
+          "mood": "अकेलापन लगता है",
+          "kindLine": "आप मायने रखते हैं। जो दया आप किसी दोस्त को देते, वही ख़ुद को दें।"
         },
         {
           "id": "throat",
@@ -362,7 +431,9 @@
           "closeBy": "स्वर तंतु, थायरॉइड, गर्दन",
           "seedSound": "हं",
           "practice": "लंबी साँस छोड़ते हुए गुनगुनाएँ और कंपन महसूस करें",
-          "seedLetter": "हं"
+          "seedLetter": "हं",
+          "mood": "मुझे अपनी बात कहनी है",
+          "kindLine": "आपकी आवाज़ की भी जगह है। पहले साँस आने दें, शब्द अपने-आप आएँगे।"
         },
         {
           "id": "third-eye",
@@ -375,7 +446,9 @@
           "closeBy": "आँखें, मस्तिष्क, पीनियल ग्रंथि",
           "seedSound": "ॐ",
           "practice": "आँखें बंद करें और ध्यान भौंहों के बीच टिकाएँ",
-          "seedLetter": "ॐ"
+          "seedLetter": "ॐ",
+          "mood": "ध्यान नहीं लग रहा",
+          "kindLine": "एक समय में एक ही काम काफ़ी है। ध्यान को साँस पर टिकने दें।"
         },
         {
           "id": "crown",
@@ -388,7 +461,9 @@
           "closeBy": "खोपड़ी का ऊपरी भाग, मस्तिष्क",
           "seedSound": "मौन",
           "practice": "दो मिनट चुपचाप बैठें, कुछ भी बदलने की कोशिश न करें",
-          "seedLetter": ""
+          "seedLetter": "",
+          "mood": "नींद नहीं आ रही",
+          "kindLine": "आज रात अब कुछ भी सुलझाना बाकी नहीं। हर बार साँस थोड़ा और धीरे छोड़ें।"
         }
       ],
       "whole": {
@@ -407,6 +482,17 @@
       "title": "ஏழு சக்கரங்கள்",
       "intro": "யோக மரபின்படி, பிராணன் எனும் உயிர் ஆற்றல் முதுகெலும்பில் உள்ள ஏழு மையங்கள் வழியாக மேலே எழுகிறது. கீழே உருட்டி, மூலாதாரம் முதல் சகஸ்ராரம் வரை அதைப் பின்தொடருங்கள்.",
       "begin": "மூலாதாரத்தில் தொடங்குங்கள்",
+      "checkIn": {
+        "title": "இன்று நீங்கள் எப்படி உணர்கிறீர்கள்?",
+        "newHere": "சக்கரங்கள் உங்களுக்குப் புதிதா?",
+        "seeAll": "ஏழையும் பாருங்கள்",
+        "breathing": "மூச்சுப் பயிற்சி",
+        "breatheIn": "மூச்சை இழுங்கள்",
+        "breatheOut": "மூச்சை விடுங்கள்",
+        "breathCount": "மூச்சு {n} / 3",
+        "done": "மூன்று மூச்சுகள் முடிந்தன. விரும்பும் வரை இங்கே இருங்கள்.",
+        "stop": "நிறுத்து"
+      },
       "fieldLabels": {
         "where": "இடம்",
         "element": "தத்துவம்",
@@ -426,7 +512,9 @@
           "closeBy": "வால் எலும்பு, இடுப்புத் தளம், கால்கள்",
           "seedSound": "லம்",
           "practice": "வெறுங்காலுடன் நின்று இரு பாதங்களையும் சமமாக அழுத்துங்கள்",
-          "seedLetter": "லம்"
+          "seedLetter": "லம்",
+          "mood": "மன அழுத்தமாக இருக்கிறது",
+          "kindLine": "நீங்கள் இங்கே பாதுகாப்பாக இருக்கிறீர்கள். ஒரு கணம் பூமி உங்களைத் தாங்கட்டும்."
         },
         {
           "id": "sacral",
@@ -439,7 +527,9 @@
           "closeBy": "இடுப்பு, சிறுநீர்ப்பை, இனப்பெருக்க உறுப்புகள்",
           "seedSound": "வம்",
           "practice": "இடுப்பை மெதுவாக வட்டமாகச் சுழற்றி, பின் திசையை மாற்றுங்கள்",
-          "seedLetter": "வம்"
+          "seedLetter": "வம்",
+          "mood": "எல்லாம் தேங்கி நிற்கிறது",
+          "kindLine": "எல்லாம் ஒரே நேரத்தில் நகர வேண்டியதில்லை. ஒரு சிறிய விஷயம் ஓடட்டும்."
         },
         {
           "id": "solar",
@@ -452,7 +542,9 @@
           "closeBy": "வயிறு, கல்லீரல், கணையம்",
           "seedSound": "ரம்",
           "practice": "ஐந்து சீரான மூச்சுகள் வரை பிளாங்க் நிலையில் இருங்கள்",
-          "seedLetter": "ரம்"
+          "seedLetter": "ரம்",
+          "mood": "தன்னம்பிக்கை குறைவு",
+          "kindLine": "முன்பும் நீங்கள் கடினமானவற்றைச் செய்திருக்கிறீர்கள். அந்த வலிமை இன்னும் உங்களுடையதுதான்."
         },
         {
           "id": "heart",
@@ -465,7 +557,9 @@
           "closeBy": "இதயம், நுரையீரல், தைமஸ்",
           "seedSound": "யம்",
           "practice": "நான்கு எண்ணும் வரை மூச்சை இழுத்து, ஆறு எண்ணும் வரை விடுங்கள்",
-          "seedLetter": "யம்"
+          "seedLetter": "யம்",
+          "mood": "தனிமையாக உணர்கிறேன்",
+          "kindLine": "நீங்கள் முக்கியமானவர். ஒரு நண்பருக்குக் காட்டும் கருணையை உங்களுக்கே காட்டுங்கள்."
         },
         {
           "id": "throat",
@@ -478,7 +572,9 @@
           "closeBy": "குரல் நாண்கள், தைராய்டு, கழுத்து",
           "seedSound": "ஹம்",
           "practice": "நீண்ட மூச்சை விடும்போது முனகி, அதிர்வை உணருங்கள்",
-          "seedLetter": "ஹம்"
+          "seedLetter": "ஹம்",
+          "mood": "என் மனதைப் பேச வேண்டும்",
+          "kindLine": "உங்கள் குரலுக்கும் இடம் உண்டு. முதலில் மூச்சு வரட்டும்; வார்த்தைகள் பின்தொடரும்."
         },
         {
           "id": "third-eye",
@@ -491,7 +587,9 @@
           "closeBy": "கண்கள், மூளை, பினியல் சுரப்பி",
           "seedSound": "ஓம்",
           "practice": "கண்களை மூடி, புருவங்களுக்கு நடுவே கவனத்தை வையுங்கள்",
-          "seedLetter": "ஓம்"
+          "seedLetter": "ஓம்",
+          "mood": "கவனம் செலுத்த முடியவில்லை",
+          "kindLine": "ஒரு நேரத்தில் ஒரு விஷயம் போதும். கவனம் மூச்சில் ஓய்வெடுக்கட்டும்."
         },
         {
           "id": "crown",
@@ -504,7 +602,9 @@
           "closeBy": "மண்டையோட்டின் உச்சி, மூளை",
           "seedSound": "மௌனம்",
           "practice": "எதையும் மாற்ற முயலாமல் இரண்டு நிமிடங்கள் அமைதியாக உட்காருங்கள்",
-          "seedLetter": ""
+          "seedLetter": "",
+          "mood": "தூக்கம் வரவில்லை",
+          "kindLine": "இன்றிரவு இனி எதையும் தீர்க்க வேண்டியதில்லை. ஒவ்வொரு மூச்சையும் இன்னும் கொஞ்சம் மெதுவாக விடுங்கள்."
         }
       ],
       "whole": {
@@ -523,6 +623,17 @@
       "title": "ಏಳು ಚಕ್ರಗಳು",
       "intro": "ಯೋಗ ಪರಂಪರೆಯ ಪ್ರಕಾರ, ಪ್ರಾಣ ಎಂಬ ಜೀವಶಕ್ತಿ ಬೆನ್ನುಮೂಳೆಯ ಉದ್ದಕ್ಕೂ ಇರುವ ಏಳು ಕೇಂದ್ರಗಳ ಮೂಲಕ ಮೇಲೇರುತ್ತದೆ. ಸ್ಕ್ರೋಲ್ ಮಾಡಿ, ಮೂಲಾಧಾರದಿಂದ ಸಹಸ್ರಾರದವರೆಗೆ ಅದನ್ನು ಅನುಸರಿಸಿ.",
       "begin": "ಮೂಲಾಧಾರದಿಂದ ಆರಂಭಿಸಿ",
+      "checkIn": {
+        "title": "ಇಂದು ನಿಮಗೆ ಹೇಗನಿಸುತ್ತಿದೆ?",
+        "newHere": "ಚಕ್ರಗಳು ನಿಮಗೆ ಹೊಸತೇ?",
+        "seeAll": "ಏಳನ್ನೂ ನೋಡಿ",
+        "breathing": "ಉಸಿರಾಟದ ಅಭ್ಯಾಸ",
+        "breatheIn": "ಉಸಿರೆಳೆಯಿರಿ",
+        "breatheOut": "ಉಸಿರು ಬಿಡಿ",
+        "breathCount": "ಉಸಿರು {n} / 3",
+        "done": "ಮೂರು ಉಸಿರುಗಳು ಮುಗಿದವು. ಬೇಕಾದಷ್ಟು ಹೊತ್ತು ಇಲ್ಲೇ ಇರಿ.",
+        "stop": "ನಿಲ್ಲಿಸಿ"
+      },
       "fieldLabels": {
         "where": "ಸ್ಥಾನ",
         "element": "ತತ್ವ",
@@ -542,7 +653,9 @@
           "closeBy": "ಬಾಲದ ಮೂಳೆ, ಶ್ರೋಣಿ ತಳ, ಕಾಲುಗಳು",
           "seedSound": "ಲಂ",
           "practice": "ಬರಿಗಾಲಿನಲ್ಲಿ ನಿಂತು ಎರಡೂ ಪಾದಗಳನ್ನು ಸಮನಾಗಿ ಒತ್ತಿ",
-          "seedLetter": "ಲಂ"
+          "seedLetter": "ಲಂ",
+          "mood": "ಒತ್ತಡದಲ್ಲಿದ್ದೇನೆ",
+          "kindLine": "ನೀವು ಇಲ್ಲಿ ಸುರಕ್ಷಿತರಾಗಿದ್ದೀರಿ. ಒಂದು ಕ್ಷಣ ಭೂಮಿ ನಿಮ್ಮನ್ನು ಹಿಡಿದಿರಲಿ."
         },
         {
           "id": "sacral",
@@ -555,7 +668,9 @@
           "closeBy": "ಸೊಂಟ, ಮೂತ್ರಕೋಶ, ಸಂತಾನೋತ್ಪತ್ತಿ ಅಂಗಗಳು",
           "seedSound": "ವಂ",
           "practice": "ಸೊಂಟವನ್ನು ನಿಧಾನವಾಗಿ ವೃತ್ತಾಕಾರವಾಗಿ ತಿರುಗಿಸಿ, ನಂತರ ದಿಕ್ಕು ಬದಲಿಸಿ",
-          "seedLetter": "ವಂ"
+          "seedLetter": "ವಂ",
+          "mood": "ಎಲ್ಲವೂ ನಿಂತುಹೋದಂತಿದೆ",
+          "kindLine": "ಎಲ್ಲವೂ ಒಮ್ಮೆಗೇ ಬದಲಾಗಬೇಕಿಲ್ಲ. ಒಂದು ಸಣ್ಣ ವಿಷಯ ಹರಿಯಲಿ."
         },
         {
           "id": "solar",
@@ -568,7 +683,9 @@
           "closeBy": "ಹೊಟ್ಟೆ, ಯಕೃತ್ತು, ಮೇದೋಜೀರಕ ಗ್ರಂಥಿ",
           "seedSound": "ರಂ",
           "practice": "ಐದು ಸ್ಥಿರ ಉಸಿರುಗಳವರೆಗೆ ಪ್ಲ್ಯಾಂಕ್ ಭಂಗಿಯಲ್ಲಿರಿ",
-          "seedLetter": "ರಂ"
+          "seedLetter": "ರಂ",
+          "mood": "ಆತ್ಮವಿಶ್ವಾಸ ಕಡಿಮೆ",
+          "kindLine": "ಹಿಂದೆಯೂ ನೀವು ಕಷ್ಟದ ಕೆಲಸಗಳನ್ನು ಮಾಡಿದ್ದೀರಿ. ಆ ಬಲ ಈಗಲೂ ನಿಮ್ಮದೇ."
         },
         {
           "id": "heart",
@@ -581,7 +698,9 @@
           "closeBy": "ಹೃದಯ, ಶ್ವಾಸಕೋಶ, ಥೈಮಸ್",
           "seedSound": "ಯಂ",
           "practice": "ನಾಲ್ಕು ಎಣಿಸುವವರೆಗೆ ಉಸಿರೆಳೆದು, ಆರು ಎಣಿಸುವವರೆಗೆ ಬಿಡಿ",
-          "seedLetter": "ಯಂ"
+          "seedLetter": "ಯಂ",
+          "mood": "ಒಂಟಿತನ ಕಾಡುತ್ತಿದೆ",
+          "kindLine": "ನೀವು ಮುಖ್ಯರು. ಸ್ನೇಹಿತರಿಗೆ ತೋರುವ ಕರುಣೆಯನ್ನು ನಿಮಗೇ ತೋರಿಸಿಕೊಳ್ಳಿ."
         },
         {
           "id": "throat",
@@ -594,7 +713,9 @@
           "closeBy": "ಧ್ವನಿ ತಂತುಗಳು, ಥೈರಾಯ್ಡ್, ಕುತ್ತಿಗೆ",
           "seedSound": "ಹಂ",
           "practice": "ದೀರ್ಘವಾಗಿ ಉಸಿರು ಬಿಡುತ್ತಾ ಗುನುಗಿ, ಕಂಪನವನ್ನು ಅನುಭವಿಸಿ",
-          "seedLetter": "ಹಂ"
+          "seedLetter": "ಹಂ",
+          "mood": "ನನ್ನ ಮಾತು ಹೇಳಬೇಕು",
+          "kindLine": "ನಿಮ್ಮ ಧ್ವನಿಗೂ ಜಾಗವಿದೆ. ಮೊದಲು ಉಸಿರು ಬರಲಿ; ಮಾತುಗಳು ಹಿಂದೆಯೇ ಬರುತ್ತವೆ."
         },
         {
           "id": "third-eye",
@@ -607,7 +728,9 @@
           "closeBy": "ಕಣ್ಣುಗಳು, ಮೆದುಳು, ಪೀನಿಯಲ್ ಗ್ರಂಥಿ",
           "seedSound": "ಓಂ",
           "practice": "ಕಣ್ಣು ಮುಚ್ಚಿ, ಹುಬ್ಬುಗಳ ನಡುವೆ ಗಮನವಿಡಿ",
-          "seedLetter": "ಓಂ"
+          "seedLetter": "ಓಂ",
+          "mood": "ಗಮನ ನಿಲ್ಲುತ್ತಿಲ್ಲ",
+          "kindLine": "ಒಮ್ಮೆಗೆ ಒಂದೇ ವಿಷಯ ಸಾಕು. ಗಮನ ಉಸಿರಿನ ಮೇಲೆ ನೆಲೆಸಲಿ."
         },
         {
           "id": "crown",
@@ -620,7 +743,9 @@
           "closeBy": "ತಲೆಬುರುಡೆಯ ಮೇಲ್ಭಾಗ, ಮೆದುಳು",
           "seedSound": "ಮೌನ",
           "practice": "ಏನನ್ನೂ ಬದಲಿಸಲು ಯತ್ನಿಸದೆ ಎರಡು ನಿಮಿಷ ಮೌನವಾಗಿ ಕುಳಿತುಕೊಳ್ಳಿ",
-          "seedLetter": ""
+          "seedLetter": "",
+          "mood": "ನಿದ್ದೆ ಬರುತ್ತಿಲ್ಲ",
+          "kindLine": "ಈ ರಾತ್ರಿ ಇನ್ನೇನೂ ಬಗೆಹರಿಸಬೇಕಿಲ್ಲ. ಪ್ರತಿ ಸಲ ಉಸಿರನ್ನು ಇನ್ನಷ್ಟು ನಿಧಾನವಾಗಿ ಬಿಡಿ."
         }
       ],
       "whole": {
