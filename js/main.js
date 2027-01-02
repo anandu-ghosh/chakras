@@ -53,7 +53,7 @@
   const secs = [$("#top"), ...$$(".ch"), $("#whole")];
 
   /* guided breaths: which chakra (k), the current phase, and how full the breath is (level) */
-  const breath = { k: -1, phase: "", n: 0, level: 0, target: 0, tau: 1, timers: [] };
+  const breath = { k: -1, phase: "", n: 0, level: 0, target: 0, tau: 1, timers: [], run: 0 };
   const panel = $("#breath");
 
   /* ---------- languages ---------- */
@@ -274,7 +274,7 @@
   /* ---------- layout and camera ---------- */
 
   const fx = $("#fx");
-  const x = fx.getContext("2d");
+  let x = fx.getContext("2d"); /* let: the share card borrows the lotus drawing for a moment */
   let soft = 1,
     slow = 0,
     W,
@@ -436,6 +436,10 @@
       if (cue === "hum") hum(secs);
       else whoosh(kind, secs);
     }
+    /* say it out loud too, so it can be followed with closed eyes (short pauses stay quiet) */
+    if (kind === "in" || kind === "out" || kind === "hold") {
+      speak((t) => t.checkIn[cue || CUE[kind]]);
+    }
     renderBreath();
   }
 
@@ -454,7 +458,16 @@
     wakeAudio(); /* must happen inside the tap, or the browser keeps the sound off */
     phase("", 0, null, 0, rounds);
 
-    /* settle first, then the pattern round after round, then a closing word */
+    /* first say the kind line or the practice's name, then begin once it has been heard */
+    const run = ++breath.run;
+    speak(
+      (t) => (from === "mood" ? t.chakras[k].kindLine : t.chakras[k].breathing.name),
+      () => run === breath.run && schedule(k, from, pattern, rounds),
+    );
+  }
+
+  /* settle, then the pattern round after round, then a closing word and the share card */
+  function schedule(k, from, pattern, rounds) {
     const steps = [];
     let at = SETTLE;
     for (let n = 1; n <= rounds; n++) {
@@ -463,17 +476,32 @@
         at += secs * 1000;
       }
     }
-    steps.push([at, () => phase("done", 0, null, 0, rounds)]);
-    steps.push([at + 6000, () => stopBreath()]);
+    steps.push([
+      at,
+      () => {
+        phase("done", 0, null, 0, rounds);
+        speak((t) => t.checkIn.done);
+      },
+    ]);
+    steps.push([
+      at + 2500,
+      () => {
+        stopBreath(false, true);
+        openCard(k, from, rounds);
+      },
+    ]);
     breath.timers = steps.map(([ms, fn]) => setTimeout(fn, ms));
   }
 
-  function stopBreath(now) {
+  /* keepVoice: let the closing words finish when the practice ends on its own */
+  function stopBreath(now, keepVoice) {
     breath.timers.forEach(clearTimeout);
     breath.timers = [];
     breath.target = 0;
     breath.full = false;
+    breath.run++;
     silence();
+    if (!keepVoice) synth?.cancel();
     if (breath.k < 0) return;
     breath.k = -1;
     if (now || still.matches) {
@@ -502,7 +530,7 @@
   let audio = null,
     master = null,
     noise = null;
-  const voices = new Set();
+  const sounding = new Set();
 
   function wakeAudio() {
     if (!audio) {
@@ -528,8 +556,8 @@
 
   function play(node, gain, end) {
     const v = { node, gain };
-    voices.add(v);
-    node.onended = () => voices.delete(v);
+    sounding.add(v);
+    node.onended = () => sounding.delete(v);
     node.start();
     node.stop(end + 0.05);
   }
@@ -538,7 +566,7 @@
   function silence() {
     if (!audio) return;
     const t = audio.currentTime;
-    voices.forEach(({ node, gain }) => {
+    sounding.forEach(({ node, gain }) => {
       const g = gain.gain;
       if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t);
       else g.cancelScheduledValues(t);
@@ -623,7 +651,226 @@
       localStorage.setItem("chakra-sound", sound ? "on" : "off");
     } catch {}
     if (wakeAudio()) master.gain.setTargetAtTime(sound ? 1 : 0, audio.currentTime, 0.1);
+    if (!sound) synth?.cancel(); /* the switch covers the voice too */
     renderBreath();
+  });
+
+  /* ---------- spoken cues: the device's own voice, in the page's language when it has one ---------- */
+
+  const synth = window.speechSynthesis;
+  let speechVoices = [];
+  const loadVoices = () => (speechVoices = synth ? synth.getVoices() : []);
+  if (synth) {
+    loadVoices();
+    synth.addEventListener?.("voiceschanged", loadVoices);
+  }
+
+  /* a voice for a language, preferring an Indian one (en-IN, hi-IN, ...) */
+  function voiceFor(l) {
+    const all = speechVoices.filter((v) => v.lang.toLowerCase().replace("_", "-").startsWith(l));
+    return all.find((v) => /-in$/i.test(v.lang.replace("_", "-"))) || all[0] || null;
+  }
+
+  /* pick(t) chooses the words from a language's texts; after() runs once they have been said */
+  function speak(pick, after) {
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      after?.();
+    };
+    if (!synth || !sound) return finish();
+
+    /* no voice for this language on the device: say it in English rather than mispronounce it */
+    let l = lang,
+      voice = voiceFor(l);
+    if (!voice && speechVoices.length) {
+      l = "en";
+      voice = voiceFor("en");
+    }
+    const u = new SpeechSynthesisUtterance(pick(LANG[l]));
+    u.lang = voice ? voice.lang : l;
+    if (voice) u.voice = voice;
+    u.rate = 0.9;
+    u.onend = u.onerror = finish;
+    if (after)
+      setTimeout(finish, 9000); /* a voice that never answers must not hold the practice up */
+    synth.cancel();
+    synth.speak(u);
+  }
+
+  /* ---------- completion card: an image to keep or share ---------- */
+
+  const doneBox = $("#done");
+  const SITE = ($('link[rel="canonical"]')?.href || location.href).split("#")[0];
+  let cardFile = null,
+    shareText = "",
+    shareUrl = "",
+    backdrop = null;
+
+  const loadImage = (src) =>
+    new Promise((ok, no) => {
+      const im = new Image();
+      im.onload = () => ok(im);
+      im.onerror = no;
+      im.src = src;
+    });
+
+  /* centred text that shrinks until it fits */
+  function fitText(k2, text, y, size, family, weight, max) {
+    do {
+      k2.font = `${weight} ${size}px ${family}`;
+      size -= 2;
+    } while (k2.measureText(text).width > max && size > 12);
+    k2.fillText(text, 540, y);
+  }
+
+  /* centred text over as many lines as it needs */
+  function wrapText(k2, text, y, lineHeight, max) {
+    const lines = [];
+    let line = "";
+    for (const word of text.split(" ")) {
+      const test = line ? line + " " + word : word;
+      if (k2.measureText(test).width > max && line) {
+        lines.push(line);
+        line = word;
+      } else line = test;
+    }
+    lines.push(line);
+    lines.forEach((l, i) => k2.fillText(l, 540, y + i * lineHeight));
+  }
+
+  async function drawCard(k, from, rounds, mins) {
+    const t = LANG[lang],
+      c = t.chakras[k],
+      words = t.checkIn,
+      col = C[k],
+      mood = from === "mood";
+    const body = getComputedStyle(document.body).fontFamily;
+    const head = getComputedStyle($("#top h1")).fontFamily;
+    await document.fonts.ready;
+    backdrop ||= await loadImage("images/background.jpg");
+
+    const N = 1080,
+      cv = document.createElement("canvas");
+    cv.width = cv.height = N;
+    const k2 = cv.getContext("2d");
+
+    /* the night sky from the page, with the chakra's colour glowing through it */
+    k2.drawImage(backdrop, -480, 0, 1728, 1080);
+    k2.fillStyle = "rgba(20,8,14,.5)";
+    k2.fillRect(0, 0, N, N);
+    const cy = mood ? 330 : 370,
+      R = mood ? 175 : 195;
+    const glowing = k2.createRadialGradient(540, cy, 0, 540, cy, 520);
+    glowing.addColorStop(0, rgba(col, 0.38));
+    glowing.addColorStop(1, rgba(col, 0));
+    k2.fillStyle = glowing;
+    k2.fillRect(0, 0, N, N);
+    const fade = k2.createLinearGradient(0, 560, 0, N);
+    fade.addColorStop(0, "rgba(20,8,14,0)");
+    fade.addColorStop(0.45, "rgba(20,8,14,.82)");
+    fade.addColorStop(1, "rgba(20,8,14,.94)");
+    k2.fillStyle = fade;
+    k2.fillRect(0, 560, N, N - 560);
+
+    /* the chakra's lotus, fully open, drawn by the same code as the page */
+    const page = x;
+    x = k2;
+    try {
+      dust(k, 540, cy, R, 1, 3);
+      lotus(k, 540, cy, R, 1, 3, 0);
+    } finally {
+      x = page;
+    }
+
+    /* the words */
+    k2.textAlign = "center";
+    k2.textBaseline = "alphabetic";
+    let y = mood ? 616 : 680;
+    k2.fillStyle = col.k;
+    /* spaced capitals suit Latin letters only: Indic letters must stay joined */
+    if ("letterSpacing" in k2) k2.letterSpacing = lang === "en" ? "4px" : "0px";
+    fitText(k2, words.cardLabel.toUpperCase(), y, 26, body, 600, 940);
+    if ("letterSpacing" in k2) k2.letterSpacing = "0px";
+    k2.fillStyle = "#fff4e6";
+    fitText(k2, c.breathing.name, (y += 82), 66, head, 400, 960);
+    k2.fillStyle = "#ecd2bb";
+    fitText(k2, `${c.name} · ${c.type}`, (y += 58), 32, body, 500, 960);
+    const date = new Date().toLocaleDateString(lang + "-IN", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+    const stats = [words.rounds.replace("{n}", rounds), words.minutes.replace("{m}", mins), date];
+    fitText(k2, stats.join("  ·  "), (y += 50), 28, body, 400, 960);
+    if (mood) {
+      k2.fillStyle = "#fbe6d3";
+      k2.font = `400 32px ${body}`;
+      wrapText(k2, `“${c.kindLine}”`, (y += 76), 46, 880);
+    }
+    k2.fillStyle = "rgba(236,210,187,.7)";
+    const site = SITE.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    fitText(k2, `${t.title}  ·  ${site}`, 1040, 24, body, 400, 960);
+    return cv;
+  }
+
+  async function openCard(k, from, rounds) {
+    const t = LANG[lang],
+      c = t.chakras[k],
+      words = t.checkIn;
+    const secs = rounds * C[k].breath.phases.reduce((s, p) => s + p[1], 0);
+    const cv = await drawCard(k, from, rounds, Math.max(1, Math.round(secs / 60)));
+    const blob = await new Promise((ok) => cv.toBlob(ok, "image/jpeg", 0.92));
+    cardFile = new File([blob], `chakra-${C[k].id}-breath.jpg`, { type: "image/jpeg" });
+
+    /* the link takes friends straight to this chakra */
+    shareUrl = SITE + "#" + C[k].id;
+    shareText = words.shareText.replace("{practice}", c.breathing.name).replace("{chakra}", c.name);
+    const enc = encodeURIComponent;
+
+    doneBox.style.setProperty("--k", C[k].k);
+    $("#done h2").textContent = words.wellDone;
+    const img = $("#done .card");
+    if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
+    img.src = URL.createObjectURL(blob);
+    img.alt = `${words.cardLabel}: ${c.breathing.name}, ${c.name}`;
+    $("#done .share").textContent = words.share;
+    $("#done .share").hidden = !navigator.share;
+    $("#done .download").textContent = words.download;
+    $("#done .share-on span").textContent = words.shareOn;
+    $("#done .close").textContent = words.close;
+    $("#done .wa").href = `https://wa.me/?text=${enc(shareText + " " + shareUrl)}`;
+    $("#done .fb").href = `https://www.facebook.com/sharer/sharer.php?u=${enc(shareUrl)}`;
+    $("#done .xx").href = `https://x.com/intent/post?text=${enc(shareText)}&url=${enc(shareUrl)}`;
+    $("#done .li").href = `https://www.linkedin.com/sharing/share-offsite/?url=${enc(shareUrl)}`;
+    doneBox.showModal();
+  }
+
+  /* the phone's own share sheet: sends the picture itself where the device allows it */
+  $("#done .share").addEventListener("click", async () => {
+    const withImage = { files: [cardFile], text: shareText + " " + shareUrl };
+    try {
+      if (navigator.canShare?.(withImage)) await navigator.share(withImage);
+      else await navigator.share({ text: shareText, url: shareUrl });
+    } catch {} /* the share sheet was closed */
+  });
+
+  $("#done .download").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = $("#done .card").src;
+    a.download = cardFile.name;
+    a.click();
+  });
+
+  $("#done .close").addEventListener("click", () => doneBox.close());
+
+  /* a tap outside the card closes it */
+  doneBox.addEventListener("click", (e) => {
+    const r = doneBox.getBoundingClientRect();
+    const outside =
+      e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    if (e.target === doneBox && outside) doneBox.close();
   });
 
   /* the sections were built after the page loaded, so follow a link like #heart now;

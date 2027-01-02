@@ -247,7 +247,16 @@
         "startBreathing": "Begin breathing",
         "practiceLabel": "Breathing practice",
         "soundOn": "Sound on",
-        "soundOff": "Sound off"
+        "soundOff": "Sound off",
+        "wellDone": "Well done",
+        "cardLabel": "Breathing practice complete",
+        "rounds": "{n} rounds",
+        "minutes": "{m} min",
+        "share": "Share",
+        "download": "Download image",
+        "close": "Close",
+        "shareOn": "Or share the link on",
+        "shareText": "I just finished the {practice} for {chakra} on The seven chakras. Take a breath with me:"
       },
       "fieldLabels": {
         "where": "Where",
@@ -427,7 +436,16 @@
         "startBreathing": "ശ്വസനം തുടങ്ങാം",
         "practiceLabel": "ശ്വസന പരിശീലനം",
         "soundOn": "ശബ്ദം ഓൺ",
-        "soundOff": "ശബ്ദം ഓഫ്"
+        "soundOff": "ശബ്ദം ഓഫ്",
+        "wellDone": "നന്നായി ചെയ്തു",
+        "cardLabel": "ശ്വസന പരിശീലനം പൂർത്തിയായി",
+        "rounds": "{n} റൗണ്ട്",
+        "minutes": "{m} മിനിറ്റ്",
+        "share": "പങ്കിടുക",
+        "download": "ചിത്രം ഡൗൺലോഡ് ചെയ്യുക",
+        "close": "അടയ്ക്കുക",
+        "shareOn": "അല്ലെങ്കിൽ ലിങ്ക് പങ്കിടാം",
+        "shareText": "ഏഴ് ചക്രങ്ങളിൽ {practice} ({chakra}) ഞാൻ ഇപ്പോൾ പൂർത്തിയാക്കി. എന്നോടൊപ്പം ഒന്ന് ശ്വസിക്കൂ:"
       },
       "fieldLabels": {
         "where": "സ്ഥാനം",
@@ -607,7 +625,16 @@
         "startBreathing": "साँस का अभ्यास शुरू करें",
         "practiceLabel": "श्वास अभ्यास",
         "soundOn": "आवाज़ चालू",
-        "soundOff": "आवाज़ बंद"
+        "soundOff": "आवाज़ बंद",
+        "wellDone": "बहुत बढ़िया",
+        "cardLabel": "श्वास अभ्यास पूरा हुआ",
+        "rounds": "{n} राउंड",
+        "minutes": "{m} मिनट",
+        "share": "शेयर करें",
+        "download": "चित्र डाउनलोड करें",
+        "close": "बंद करें",
+        "shareOn": "या लिंक शेयर करें",
+        "shareText": "मैंने अभी सात चक्र पर {practice} ({chakra}) पूरा किया। मेरे साथ एक साँस लीजिए:"
       },
       "fieldLabels": {
         "where": "स्थान",
@@ -787,7 +814,16 @@
         "startBreathing": "மூச்சுப் பயிற்சியைத் தொடங்குங்கள்",
         "practiceLabel": "மூச்சுப் பயிற்சி",
         "soundOn": "ஒலி ஆன்",
-        "soundOff": "ஒலி ஆஃப்"
+        "soundOff": "ஒலி ஆஃப்",
+        "wellDone": "நன்றாகச் செய்தீர்கள்",
+        "cardLabel": "மூச்சுப் பயிற்சி நிறைவு",
+        "rounds": "{n} சுற்றுகள்",
+        "minutes": "{m} நிமிடம்",
+        "share": "பகிருங்கள்",
+        "download": "படத்தைப் பதிவிறக்குங்கள்",
+        "close": "மூடு",
+        "shareOn": "அல்லது இணைப்பைப் பகிருங்கள்",
+        "shareText": "ஏழு சக்கரங்கள் தளத்தில் {practice} ({chakra}) பயிற்சியை இப்போது முடித்தேன். என்னுடன் ஒரு மூச்சு எடுங்கள்:"
       },
       "fieldLabels": {
         "where": "இடம்",
@@ -967,7 +1003,16 @@
         "startBreathing": "ಉಸಿರಾಟ ಆರಂಭಿಸಿ",
         "practiceLabel": "ಉಸಿರಾಟದ ಅಭ್ಯಾಸ",
         "soundOn": "ಧ್ವನಿ ಆನ್",
-        "soundOff": "ಧ್ವನಿ ಆಫ್"
+        "soundOff": "ಧ್ವನಿ ಆಫ್",
+        "wellDone": "ಚೆನ್ನಾಗಿ ಮಾಡಿದಿರಿ",
+        "cardLabel": "ಉಸಿರಾಟದ ಅಭ್ಯಾಸ ಪೂರ್ಣಗೊಂಡಿದೆ",
+        "rounds": "{n} ಸುತ್ತುಗಳು",
+        "minutes": "{m} ನಿಮಿಷ",
+        "share": "ಹಂಚಿಕೊಳ್ಳಿ",
+        "download": "ಚಿತ್ರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+        "close": "ಮುಚ್ಚಿ",
+        "shareOn": "ಅಥವಾ ಲಿಂಕ್ ಹಂಚಿಕೊಳ್ಳಿ",
+        "shareText": "ಏಳು ಚಕ್ರಗಳು ತಾಣದಲ್ಲಿ {practice} ({chakra}) ಅಭ್ಯಾಸವನ್ನು ಈಗಷ್ಟೇ ಮುಗಿಸಿದೆ. ನನ್ನೊಂದಿಗೆ ಒಮ್ಮೆ ಉಸಿರಾಡಿ:"
       },
       "fieldLabels": {
         "where": "ಸ್ಥಾನ",
